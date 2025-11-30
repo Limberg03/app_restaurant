@@ -1,0 +1,7 @@
+# Bot Requirements - python-telegram-bot
+
+# Bot de Telegram
+python-telegram-bot==20.7
+
+# HTTP Client para conectarse al backend
+requests==2.31.0
