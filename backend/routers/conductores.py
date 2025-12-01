@@ -18,8 +18,9 @@ router = APIRouter(
 @router.post("/login", response_model=LoginResponse)
 def login_conductor(credentials: LoginRequest, db: Session = Depends(get_db)):
     """Login de conductor"""
-    conductor = db.query(Conductor).filter(
-        Conductor.email == credentials.email
+    # CORRECCIÓN: Usar ConductorModel
+    conductor = db.query(ConductorModel).filter(
+        ConductorModel.email == credentials.email
     ).first()
     
     if not conductor:

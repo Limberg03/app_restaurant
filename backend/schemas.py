@@ -134,6 +134,7 @@ class PedidoCreate(PedidoBase):
 
 class PedidoUpdate(BaseModel):
     estado: Optional[str] = None
+    estado_delivery: Optional[str] = None
     conductor_id: Optional[int] = None
     pago_verificado: Optional[bool] = None
     calificacion: Optional[int] = None

@@ -33,6 +33,7 @@ def seed_conductores():
         print("✅ Conductores anteriores eliminados.")
     
     # Lista de conductores a cargar
+    # NOTA: Todos deben tener email y password_hash obligatorios
     conductores = [
         Conductor(
             email="carlos@conductor.com",
@@ -48,6 +49,8 @@ def seed_conductores():
             longitud_actual=-66.1570
         ),
         Conductor(
+            email="maria@conductor.com",
+            password_hash=Conductor.hash_password("password123"),
             nombre="María García",
             vehiculo="Auto Toyota 🚗",
             placa="XYZ-789",
@@ -59,6 +62,8 @@ def seed_conductores():
             longitud_actual=-66.1560
         ),
         Conductor(
+            email="juan@conductor.com",
+            password_hash=Conductor.hash_password("password123"),
             nombre="Juan Pérez",
             vehiculo="Moto Yamaha 🏍️",
             placa="DEF-456",
@@ -70,6 +75,8 @@ def seed_conductores():
             longitud_actual=-66.1590
         ),
         Conductor(
+            email="ana@conductor.com",
+            password_hash=Conductor.hash_password("password123"),
             nombre="Ana López",
             vehiculo="Bicicleta 🚴",
             placa="N/A",
@@ -81,6 +88,8 @@ def seed_conductores():
             longitud_actual=-66.1580
         ),
         Conductor(
+            email="pedro@conductor.com",
+            password_hash=Conductor.hash_password("password123"),
             nombre="Pedro Martínez",
             vehiculo="Moto Suzuki 🏍️",
             placa="GHI-789",
@@ -107,9 +116,7 @@ def seed_conductores():
         
         for cond in conductores:
             disponibilidad = "✅ Disponible" if cond.disponible else "❌ No disponible"
-            print(f"{cond.nombre:<20} | {cond.vehiculo:<20} | ⭐ {cond.calificacion} | {disponibilidad}")
-            print(f"  📱 {cond.telefono:<20} | 📦 {cond.total_entregas} entregas | 🚗 {cond.placa}")
-            print()
+            print(f"{cond.nombre:<20} | {cond.email:<25} | ⭐ {cond.calificacion}")
         
         print("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n")
         
